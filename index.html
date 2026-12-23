@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双语镜 BilingLens - 网页双语对照翻译插件</title>
+<meta name="description" content="逐段翻译网页和字幕，译文就在原文下面，原文一直保留。双击查词、一键收进生词本。免费版每天 2,000 字符，¥30 一次买断不限量。">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="canonical" href="https://bilinglens.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="双语镜 BilingLens - 网页双语对照翻译插件">
+<meta property="og:description" content="逐段翻译网页和字幕，译文就在原文下面，原文一直保留。双击查词、一键收进生词本。免费版每天 2,000 字符，¥30 一次买断不限量。">
+<meta property="og:url" content="https://bilinglens.github.io/">
+<meta property="og:image" content="https://bilinglens.github.io/cover.png">
+<style>
+  :root {
+    --blue: #2563eb;
+    --ink: #1f2937;
+    --gray: #6b7280;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --line: #e5e7eb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.8;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: #fff;
+    text-align: center;
+    padding: 56px 20px 48px;
+  }
+  .hero .logo { display: inline-block; margin-bottom: 16px; }
+  .hero .logo img {
+    display: block; width: 64px; height: 64px; border-radius: 15px;
+    box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 6px 18px rgba(0,0,0,.18);
+  }
+  .hero h1 { font-size: 28px; margin-bottom: 8px; }
+  .hero p { opacity: .92; font-size: 15px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
+  }
+  h2 {
+    font-size: 19px;
+    margin-bottom: 14px;
+    padding-left: 10px;
+    border-left: 4px solid var(--blue);
+  }
+  .steps { counter-reset: step; list-style: none; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 6px 0 6px 44px;
+    margin-bottom: 6px;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 8px;
+    width: 28px; height: 28px;
+    background: var(--blue); color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: bold;
+  }
+  kbd {
+    background: #f3f4f6;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .sw {
+    display: inline-block; width: 16px; height: 24px; vertical-align: -6px; margin: 0 3px;
+    border-radius: 7px 0 0 7px;
+    background: radial-gradient(circle at 4.8px 12px, transparent 1.5px, #fff 1.7px 2.5px, transparent 2.7px),
+                radial-gradient(circle at 11.2px 12px, transparent 1.5px, #fbbf24 1.7px 2.5px, transparent 2.7px),
+                linear-gradient(#fff, #fff) 6.9px 10.5px / 2.1px 1.1px no-repeat,
+                linear-gradient(#fff, #fff) 1.1px 10.5px / 1.6px 1.1px no-repeat,
+                linear-gradient(#fbbf24, #fbbf24) 13.3px 10.5px / 1.6px 1.1px no-repeat,
+                #2563eb;
+  }
+  .sw.off {
+    background: radial-gradient(circle at 4.8px 12px, transparent 1.5px, #fff 1.7px 2.5px, transparent 2.7px),
+                radial-gradient(circle at 11.2px 12px, transparent 1.5px, #e5e7eb 1.7px 2.5px, transparent 2.7px),
+                linear-gradient(#fff, #fff) 6.9px 10.5px / 2.1px 1.1px no-repeat,
+                linear-gradient(#fff, #fff) 1.1px 10.5px / 1.6px 1.1px no-repeat,
+                linear-gradient(#e5e7eb, #e5e7eb) 13.3px 10.5px / 1.6px 1.1px no-repeat,
+                #9ca3af;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; }
+  th { background: #f1f5f9; }
+  td:first-child { color: var(--gray); width: 34%; }
+  .pricing td:first-child { color: inherit; }
+  .pricing .yes { color: #059669; }
+  .tag {
+    display: inline-block;
+    background: #eff6ff; color: var(--blue);
+    font-size: 12px; border-radius: 5px;
+    padding: 1px 8px; margin-left: 6px;
+    vertical-align: 2px;
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 4px;
+  }
+  details:last-child { border-bottom: none; }
+  summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  details p { padding: 8px 2px 2px; color: var(--gray); font-size: 14px; }
+  .footer {
+    text-align: center;
+    color: var(--gray);
+    font-size: 13px;
+    padding-bottom: 40px;
+  }
+  .footer a { color: var(--blue); text-decoration: none; }
+  .card a { color: var(--blue); }
+  .note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    color: #92400e;
+    margin-top: 12px;
+  }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .shots figcaption { margin-top: 6px; font-size: 13px; color: var(--gray); text-align: center; }
+  @media (max-width: 560px) { .shots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="logo"><img alt="" width="64" height="64" src="data:image/png;base64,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"></div>
+  <h1>双语镜 BilingLens</h1>
+  <p style="font-size:18px;font-weight:600">戴上双语镜，外文网页也看得懂</p>
+  <p>译文就在原文下面 · 双击查词 · 一键收进生词本</p>
+  <p style="margin-top:18px">
+    <a href="https://microsoftedge.microsoft.com/addons/detail/kcdgelnpnienfjmlmidknaanbpekkool"
+       style="display:inline-block;background:#fff;color:#2563eb;text-decoration:none;
+              padding:11px 26px;border-radius:8px;font-size:15px;font-weight:600">
+      从 Edge 商店安装
+    </a>
+  </p>
+  <p style="margin-top:10px;font-size:13px;opacity:.75">支持 Microsoft Edge。Chrome 版本准备中</p>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>看看效果</h2>
+    <img src="cover.png" width="1280" height="800" alt="双语镜的效果：每段英文下面显示中文译文"
+         style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px">
+    <div class="shots">
+      <figure><img src="shot-subtitle.png" width="1280" height="800" loading="lazy" alt="视频的英文字幕下面显示中文字幕"><figcaption>视频字幕也有中文（买断版）</figcaption></figure>
+      <figure><img src="shot-lookup.png" width="1280" height="800" loading="lazy" alt="双击单词弹出释义卡片，可以加入生词本"><figcaption>双击查词，收进生词本（买断版）</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>快速上手（3 步）</h2>
+    <ol class="steps">
+      <li>安装插件后，打开任意<b>英文网页</b></li>
+      <li>每段英文下方会自动出现<b>中文译文</b>，原文保持不动，双语对照阅读</li>
+      <li>不想翻译时，点页面边上的侧边开关 <span class="sw"></span> 一键关闭，译文立刻移除</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>开关与设置</h2>
+    <table>
+      <tr><td>开启 / 关闭翻译</td><td>三种方式任选：点页面边上的侧边开关 <span class="sw"></span>（彩色=开启 <span class="sw off"></span> 灰色=关闭）；点浏览器工具栏的插件图标拨动开关；快捷键 <kbd>Alt</kbd> + <kbd>Z</kbd><br><b>开关只对当前网站生效</b>：在某个网站关掉，其他网站照常翻译，下次再来这个网站也还是关着的</td></tr>
+      <tr><td>新网站默认翻不翻</td><td>插件弹窗里的「新网站默认自动翻译」。打开一个从没设置过的网站时用这个默认值；单独关掉某个网站不会影响它</td></tr>
+      <tr><td>切换翻译方向</td><td>点工具栏插件图标 → 选「英文 → 中文」（默认）或「中文 → 英文」</td></tr>
+      <tr><td>移动侧边开关</td><td>按住它拖到想要的高度或另一侧，松手自动贴到最近的一侧边缘，位置会被记住</td></tr>
+      <tr><td>侧边开关挡住内容</td><td>静置几秒后它会收成一条细边；鼠标靠近立刻展开</td></tr>
+      <tr><td>隐藏侧边开关</td><td>插件弹窗里取消勾选「在网页边上显示侧边开关」</td></tr>
+      <tr><td>视频字幕翻译（买断版）</td><td>看视频时字幕会自动翻译，中文显示在整行字幕正下方；可在弹窗里关闭</td></tr>
+      <tr><td>关闭后</td><td>页面所有译文自动移除，网页恢复原样，不留任何痕迹</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>边读边学：双击查词 + 生词本（买断版）</h2>
+    <table>
+      <tr><td>查一个词</td><td>在英文网页上<b>双击</b>它，弹出卡片显示<b>词义</b>和<b>这个词在当前句子里的译文</b>。按 <kbd>Esc</kbd> 或点别处关闭</td></tr>
+      <tr><td>收进生词本</td><td>卡片上点「＋ 加入生词本」。会连例句、例句译文和来源网址一起存下来</td></tr>
+      <tr><td>复习 / 导出</td><td>插件弹窗里点「生词本 · 查看 / 导出」：可搜索、删除、<b>导出 CSV</b>（直接导进 Anki 或 Excel）</td></tr>
+      <tr><td>数据在哪</td><td>全部存在你自己的浏览器本地，不上传</td></tr>
+      <tr><td>关掉这个功能</td><td>有的网站双击有自己的用途（比如视频全屏），在插件弹窗里取消勾选「双击单词查释义」</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="pro">
+    <h2>免费版与买断版</h2>
+    <table class="pricing">
+      <tr><th></th><th>免费版</th><th>买断版 <span class="tag">推荐</span></th></tr>
+      <tr><td>逐段双语翻译</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>中英双向切换</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>翻译额度</td>
+          <td>2,000 字符 / 天<br><span style="color:#6b7280;font-size:13px">约一篇短新闻，每天 0 点恢复</span></td>
+          <td><b>不限量</b></td></tr>
+      <tr><td>视频字幕翻译</td><td>—</td><td class="yes">✓</td></tr>
+      <tr><td>双击查词 + 生词本</td><td>—</td><td class="yes">✓</td></tr>
+      <tr><td>AI 翻译引擎<br><span style="color:#6b7280;font-size:13px">Gemini、DeepSeek、OpenAI、Kimi、通义千问等，用你自己的 API Key</span></td><td>—</td><td class="yes">✓</td></tr>
+      <tr><td>价格</td><td>免费</td><td><b>¥30 一次买断</b><br><span style="color:#6b7280;font-size:13px">付一次，永久使用，以后的更新都包含</span></td></tr>
+    </table>
+    <p style="margin-top:18px">
+      <a href="buy.html" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;
+         padding:10px 26px;border-radius:8px;font-size:15px;font-weight:600">立即购买 ¥30 →</a>
+    </p>
+    <p style="margin-top:14px; font-size:14.5px;"><b>如何购买（全程不需要注册账号）：</b></p>
+    <ol class="steps" style="font-size:14.5px;">
+      <li>打开<a href="buy.html">购买页</a>，按页面上写的方式付款</li>
+      <li>付款后你会拿到一个以 <code>ITL-</code> 开头的激活码</li>
+      <li>点浏览器工具栏的插件图标，把激活码粘进「粘贴激活码」输入框 → 点「激活」，
+          显示「已买断 · 全部功能不限量」即成功。不用联网、不用刷新网页</li>
+    </ol>
+    <div class="note">
+      激活码仅限购买者本人使用，换电脑、重装浏览器后重新粘贴即可。请不要转发或公开分享，被公开分享的激活码会被停用。<br>
+      本机翻译由你的浏览器提供，需要 <b>Edge 148 或 Chrome 138 以上的电脑版浏览器</b>，购买前请先用免费版确认能正常翻译。<br>
+      购买后 <b>7 天内可全额退款</b>，详见<a href="terms.html">服务条款与退款政策</a>。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>常见问题</h2>
+    <details>
+      <summary>某个网页没有出现译文？</summary>
+      <p>先看侧边开关的颜色：灰色代表翻译已关闭，点一下变成彩色即可。若开关是彩色仍无译文，可能该页面没有可翻译的英文段落（纯中文页面不会被翻译），或内容在特殊封闭组件里（少数网站限制，属已知情况）。</p>
+    </details>
+    <details>
+      <summary>译文显示「(翻译失败)」？</summary>
+      <p>多为网络瞬时波动，刷新页面即可恢复。鼠标悬停在提示文字上可查看具体原因。</p>
+    </details>
+    <details>
+      <summary>显示「今天的免费额度用完了」？</summary>
+      <p>免费版每天可翻译 2,000 字符，每天 0 点自动恢复。已经翻译过的内容再次打开不占额度。需要天天阅读的话，¥30 买断后不限量，见上方<a href="#pro">买断版</a>。</p>
+    </details>
+    <details>
+      <summary>为什么代码块、网址没有被翻译？</summary>
+      <p>这是有意设计：程序代码、纯链接、输入框内容翻译后反而影响使用，插件会智能跳过它们。</p>
+    </details>
+    <details>
+      <summary>翻译内容会被收集吗？</summary>
+      <p>不会。插件默认使用浏览器自带的本机翻译，网页文字在你自己的电脑上翻译，不发给我们，也不发给任何服务器。只有买断版用户自己填了 AI 服务的 API Key 时，文字才会从你的浏览器直接发给那家 AI 服务商。插件不收集浏览历史与个人信息，设置和生词本只保存在你的浏览器本地。详见<a href="privacy.html">隐私政策</a>。</p>
+    </details>
+    <details>
+      <summary>支持哪些浏览器？</summary>
+      <p>电脑版 <b>Microsoft Edge 148 及以上</b>、<b>Google Chrome 138 及以上</b>（Windows、macOS、Linux）。插件用的是这两个浏览器自带的翻译模型，第一次使用会自动下载约 200MB，只需一次。其他浏览器可能不支持。</p>
+    </details>
+  </div>
+
+  <div class="footer">
+    双语镜 BilingLens ·
+    <a href="privacy.html">隐私政策</a> ·
+    <a href="terms.html">服务条款与退款</a> ·
+    联系我们：<a href="mailto:bilinglens@outlook.com">bilinglens@outlook.com</a><br>
+    v2.18.0
+  </div>
+
+</div>
+
+</body>
+</html>

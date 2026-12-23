@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>购买买断版 - 双语镜 BilingLens</title>
+<meta name="description" content="¥30 一次买断，永久使用：网页翻译不限量、视频字幕双语、双击查词和生词本。7 天内可全额退款。">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="canonical" href="https://bilinglens.github.io/buy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="双语镜 BilingLens 买断版 ¥30">
+<meta property="og:description" content="¥30 一次买断，永久使用：网页翻译不限量、视频字幕双语、双击查词和生词本。7 天内可全额退款。">
+<meta property="og:url" content="https://bilinglens.github.io/buy.html">
+<meta property="og:image" content="https://bilinglens.github.io/cover.png">
+<style>
+  :root {
+    --blue: #2563eb;
+    --ink: #1f2937;
+    --gray: #6b7280;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --line: #e5e7eb;
+    --green: #059669;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.8;
+  }
+  [hidden] { display: none !important; }
+  .top {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: #fff;
+    padding: 18px 20px;
+  }
+  .top .in {
+    max-width: 760px; margin: 0 auto;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .top a { color: #fff; text-decoration: none; }
+  .logo { display: inline-block; flex: none; }
+  .logo img {
+    display: block; width: 40px; height: 40px; border-radius: 10px;
+    box-shadow: 0 0 0 2px rgba(255,255,255,.75);
+  }
+  .top .name { font-size: 18px; font-weight: bold; }
+  .top .sub { margin-left: auto; font-size: 13px; opacity: .85; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
+  }
+  h2 {
+    font-size: 19px;
+    margin-bottom: 14px;
+    padding-left: 10px;
+    border-left: 4px solid var(--blue);
+  }
+  .price-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 18px; margin-bottom: 6px; }
+  .price { font-size: 44px; font-weight: bold; color: var(--blue); line-height: 1.1; }
+  .price small { font-size: 18px; font-weight: normal; color: var(--gray); margin-left: 4px; }
+  .price-note { color: var(--gray); font-size: 14px; padding-bottom: 6px; }
+  .gets { list-style: none; margin: 14px 0 18px; }
+  .gets li { padding: 3px 0 3px 28px; position: relative; font-size: 15px; }
+  .gets li::before {
+    content: "✓"; position: absolute; left: 4px; top: 3px;
+    color: var(--green); font-weight: bold;
+  }
+  .gets span { color: var(--gray); font-size: 13.5px; }
+  .btn {
+    display: inline-block;
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 9px;
+    padding: 12px 30px;
+    font-size: 16px; font-weight: 600; font-family: inherit;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { background: #1d4ed8; }
+  .btn.ghost { background: #fff; color: var(--blue); border: 1px solid #bfdbfe; font-size: 14.5px; padding: 9px 20px; }
+  .btn.ghost:hover { background: #eff6ff; }
+  .pay-ways { margin-top: 12px; font-size: 13.5px; color: var(--gray); }
+  .mailbox { margin-top: 14px; padding: 12px 14px; border: 1px solid #bfdbfe; background: #eff6ff;
+             border-radius: 10px; font-size: 14px; color: #374151; line-height: 1.8; }
+  .mail-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0; }
+  .mail-row code { font: 600 15px/1.4 Consolas, monospace; background: #fff; border: 1px solid #dbeafe;
+                   padding: 6px 10px; border-radius: 8px; user-select: all; color: #1f2937; }
+  .mail-row .btn { width: auto; }
+  .chip {
+    display: inline-block; border: 1px solid var(--line); border-radius: 6px;
+    padding: 0 8px; margin: 2px 4px 2px 0; font-size: 13px; color: var(--ink); background: #f9fafb;
+  }
+  .note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    color: #92400e;
+    margin-top: 16px;
+  }
+  .note a, .card a:not(.btn) { color: var(--blue); }
+  .steps { counter-reset: step; list-style: none; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 6px 0 6px 44px;
+    margin-bottom: 4px;
+    font-size: 14.5px;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 8px;
+    width: 28px; height: 28px;
+    background: var(--blue); color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: bold;
+  }
+  details { border-bottom: 1px solid var(--line); padding: 10px 4px; }
+  details:last-child { border-bottom: none; }
+  summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  details p { padding: 8px 2px 2px; color: var(--gray); font-size: 14px; }
+  .done { border: 2px solid #a7f3d0; }
+  .done h2 { border-left-color: var(--green); }
+  .codebox {
+    background: #f1f5f9; border: 1px dashed #94a3b8; border-radius: 10px;
+    padding: 12px 14px; margin: 8px 0 12px;
+    font-family: Consolas, "Courier New", monospace; font-size: 14px;
+    word-break: break-all; user-select: all;
+  }
+  .ok-text { color: var(--green); font-size: 14px; margin-left: 10px; }
+  .muted { color: var(--gray); font-size: 13.5px; }
+  .spinner {
+    display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 8px;
+    border: 2px solid #bfdbfe; border-top-color: var(--blue); border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .manual { font-size: 14.5px; margin-bottom: 8px; }
+  .err { color: #b91c1c; font-size: 14.5px; margin-bottom: 8px; }
+  code.sid { font-size: 12.5px; word-break: break-all; background: #f1f5f9; padding: 1px 6px; border-radius: 4px; }
+  .footer { text-align: center; color: var(--gray); font-size: 13px; padding-bottom: 40px; }
+  .footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 520px) {
+    .card { padding: 20px 18px; }
+    .price { font-size: 38px; }
+    .top .sub { display: none; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <a class="logo" href="index.html" aria-label="返回首页"><img alt="" width="40" height="40" src="data:image/png;base64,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"></a>
+    <a class="name" href="index.html">双语镜 BilingLens</a>
+    <span class="sub">买断版 · 一次付款永久使用</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 付款完成后 Stripe 会跳回本页（带 session_id），这里显示激活码 -->
+  <div class="card done" id="done" hidden>
+    <h2>付款成功，谢谢支持！</h2>
+    <div id="doneLoading" aria-live="polite"><span class="spinner"></span><span id="loadingText">正在为你生成激活码…</span></div>
+
+    <div id="doneOk" hidden>
+      <p style="font-size:14.5px">你的激活码：</p>
+      <div class="codebox" id="code"></div>
+      <button class="btn" id="copyBtn" type="button">复制激活码</button><span class="ok-text" id="copied" hidden>已复制 ✓</span>
+      <p style="margin-top:16px;font-size:14.5px"><b>怎么激活：</b></p>
+      <ol class="steps">
+        <li>点浏览器右上角工具栏里的「双语镜」图标（找不到就先点拼图形状的「扩展」按钮）</li>
+        <li>把激活码粘进「粘贴激活码」输入框，点「激活」</li>
+        <li>显示「已买断 · 全部功能不限量」就成功了。不用联网，已经打开的网页会自动接着翻译</li>
+      </ol>
+      <div class="note">
+        请把激活码<b>保存好</b>（复制到备忘录、或截个图）。换电脑、重装浏览器后，再粘贴一次就能用。<br>
+        收据已由 Stripe 发到你付款时填的邮箱。激活码仅限你本人使用，请不要公开分享。
+      </div>
+    </div>
+
+    <div id="doneErr" hidden>
+      <p class="err" id="errMsg"></p>
+      <p class="muted" style="margin-bottom:12px">订单号：<code class="sid" id="sidText"></code></p>
+      <a class="btn" id="mailBtn" href="#">发邮件领取激活码</a>
+      <button class="btn ghost" id="retryBtn" type="button" style="margin-left:6px">重试</button>
+      <p class="muted" style="margin-top:12px">邮件里已经自动填好订单号，直接发送即可。我们会尽快回复激活码，一般 24 小时内。</p>
+    </div>
+  </div>
+
+  <!-- 这台电脑上以前在本页买过：方便找回激活码 -->
+  <div class="card" id="mine" hidden>
+    <h2>你在这台电脑上买过</h2>
+    <p class="muted">激活码：</p>
+    <div class="codebox" id="mineCode"></div>
+    <button class="btn ghost" id="mineCopy" type="button">复制</button><span class="ok-text" id="mineCopied" hidden>已复制 ✓</span>
+  </div>
+
+  <div class="card" id="buy">
+    <h2>买断版</h2>
+    <div class="price-row">
+      <div class="price">¥30<small>一次买断</small></div>
+      <div class="price-note">付一次，永久使用 · 以后的更新都包含 · 不是订阅，不会自动扣费</div>
+    </div>
+    <ul class="gets">
+      <li>网页翻译<b>不限量</b> <span>（免费版每天 2,000 字符）</span></li>
+      <li>视频字幕双语 <span>（YouTube、B 站等）</span></li>
+      <li>双击查词 + 一键收进生词本</li>
+      <li>可接入 AI 翻译引擎 <span>（Gemini、DeepSeek、OpenAI、Kimi、通义千问等，用你自己的 API Key）</span></li>
+    </ul>
+    <a class="btn" id="buyBtn" href="#">立即购买 ¥30</a>
+    <p class="pay-ways" id="onlineWays">
+      支持 <span class="chip">支付宝</span><span class="chip">微信支付</span><span class="chip">银行卡 Visa / Mastercard 等</span><br>
+      付款由 Stripe 安全处理，我们看不到你的卡号或支付账户。点击购买即表示同意<a href="terms.html">服务条款与退款政策</a>。
+    </p>
+    <div class="mailbox" id="offlineNote" hidden>
+      在线付款正在开通中，现在请<b>发邮件购买</b>：点上面的按钮会打开你电脑上的邮件程序；
+      没反应的话，用你平时的邮箱（QQ 邮箱、网易、Gmail 都行）发一封邮件到：
+      <div class="mail-row">
+        <code id="mailAddr">bilinglens@outlook.com</code>
+        <button class="btn ghost" id="mailCopy" type="button">复制邮箱</button><span class="ok-text" id="mailCopied" hidden>已复制 ✓</span>
+      </div>
+      标题写「购买双语镜买断版」即可，我们会回复付款方式，收到付款后把激活码发给你。
+      购买即表示同意<a href="terms.html">服务条款与退款政策</a>。
+    </div>
+    <div class="note">
+      <b>购买前请先用免费版试一下：</b>翻译由你的浏览器本机完成，需要 <b>Edge 148 或 Chrome 138 以上的电脑版浏览器</b>。
+      还没装的话先<a href="https://microsoftedge.microsoft.com/addons/detail/kcdgelnpnienfjmlmidknaanbpekkool">从 Edge 商店安装</a>，能正常翻译再买。<br>
+      <b>插件要 2.18.0 或更新的版本才能激活：</b>点插件图标，小窗口最下面写着版本号。浏览器会自动更新插件，版本低的话等一两天再买。<br>
+      <b>交付方式：</b>买到的是一串激活码（数字商品），付款后在网页上直接显示或用邮件发给你，不寄送实物。<br>
+      购买后 <b>7 天内可全额退款</b>，发邮件说一声即可。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>购买流程</h2>
+    <ol class="steps" id="stepsOffline" hidden>
+      <li>发邮件到 bilinglens@outlook.com，说要购买买断版</li>
+      <li>我们回复付款方式，一般 24 小时内</li>
+      <li>付款后我们把激活码发给你：点插件图标，粘贴激活码 → 激活，马上解锁全部功能</li>
+    </ol>
+    <ol class="steps" id="stepsOnline">
+      <li>点「立即购买」，在 Stripe 的付款页选支付宝、微信或银行卡付款（全程不需要注册账号）</li>
+      <li id="stepCode">付款完成后会自动回到本页，激活码直接显示出来，复制即可</li>
+      <li>点插件图标，粘贴激活码 → 激活，马上解锁全部功能</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>常见问题</h2>
+    <details class="online-only">
+      <summary>付款后没有跳回来 / 页面打不开 / 没看到激活码怎么办？</summary>
+      <p>别担心，钱和订单都在。发邮件到 <a class="contact-link" href="#">bilinglens@outlook.com</a>，写上付款时填的邮箱（或 Stripe 收据上的收据号），我们会把激活码回复给你，一般 24 小时内。</p>
+    </details>
+    <details>
+      <summary>换电脑、重装浏览器还能用吗？</summary>
+      <p>能。激活码不绑定电脑，在新电脑上装好插件，重新粘贴一次就行。请不要把激活码公开分享，被公开分享的码会被停用。</p>
+    </details>
+    <details>
+      <summary>怎么退款？</summary>
+      <p>购买后 7 天内无理由全额退款：发邮件说明即可，原路退回。退款后该激活码会停用。详见<a href="terms.html">服务条款与退款政策</a>。</p>
+    </details>
+    <details>
+      <summary>会自动续费吗？</summary>
+      <p>不会。¥30 是一次性付款，不是订阅，不会保存你的支付方式，也不会再次扣费。</p>
+    </details>
+    <details class="online-only">
+      <summary>有收据吗？</summary>
+      <p>有。付款成功后 Stripe 会把电子收据发到你付款时填的邮箱。</p>
+    </details>
+    <details class="online-only">
+      <summary>付款时我的信息会给谁？</summary>
+      <p>付款信息（卡号、支付宝/微信账户）只交给支付服务商 Stripe 处理，我们看不到。我们只会知道你的邮箱、付款金额和订单号，用于发激活码、售后和记账。详见<a href="privacy.html">隐私政策</a>。</p>
+    </details>
+  </div>
+
+  <div class="footer">
+    双语镜 BilingLens ·
+    <a href="index.html">使用指南</a> ·
+    <a href="privacy.html">隐私政策</a> ·
+    <a href="terms.html">服务条款与退款</a> ·
+    联系我们：<a class="contact-link" href="#">bilinglens@outlook.com</a>
+  </div>
+
+</div>
+
+<script>
+// ======================= 上线前只需要改这里 =======================
+var CONFIG = {
+  // ① Stripe 付款链接：Stripe 后台 → Payment Links → 复制链接（形如 https://buy.stripe.com/xxxx）
+  //    留空 = 还没开通在线付款，「立即购买」会变成发邮件购买
+  paymentLink: '',
+  // ② 发码服务地址：部署好的 Cloudflare Worker（形如 https://bilinglens-pay.xxx.workers.dev）
+  //    留空 = 付款后不自动发码，页面会请买家发一封邮件领取（订单号自动填好），你手动回复激活码
+  codeApi: '',
+  contact: 'bilinglens@outlook.com'
+};
+// ================================================================
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var STORE = 'bilinglens_purchases';
+
+  function mailto(subject, body) {
+    return 'mailto:' + CONFIG.contact + '?subject=' + encodeURIComponent(subject)
+      + (body ? '&body=' + encodeURIComponent(body) : '');
+  }
+
+  var links = document.querySelectorAll('.contact-link');
+  for (var i = 0; i < links.length; i++) links[i].href = mailto('双语镜买断版咨询');
+
+  // 自动发码服务部署好了没有
+  var autoCode = /^(https:\/\/|http:\/\/(127\.0\.0\.1|localhost)[:/])/.test(CONFIG.codeApi);
+
+  // 购买按钮
+  if (/^https:\/\/(buy|checkout)\.stripe\.com\//.test(CONFIG.paymentLink)) {
+    $('buyBtn').href = CONFIG.paymentLink;
+    if (!autoCode) $('stepCode').textContent = '付款完成后会自动回到本页，点「发邮件领取激活码」直接发送（订单号已自动填好），我们一般 24 小时内回复激活码';
+  } else {
+    $('buyBtn').href = mailto('购买双语镜买断版', '你好，我想购买「双语镜」买断版（¥30）。');
+    $('buyBtn').textContent = '发邮件购买 ¥30';
+    $('offlineNote').hidden = false;
+    $('onlineWays').hidden = true;      // 还没开通 Stripe，别写「付款由 Stripe 处理」
+    $('stepsOnline').hidden = true;
+    $('stepsOffline').hidden = false;
+    var on = document.querySelectorAll('.online-only');   // 只和 Stripe 有关的常见问题也先收起来
+    for (var j = 0; j < on.length; j++) on[j].hidden = true;
+  }
+  $('mailAddr').textContent = CONFIG.contact;
+  $('mailCopy').onclick = function () { copy(CONFIG.contact, $('mailCopied')); };
+
+  function loadSaved() {
+    try { return JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function save(sid, code) {
+    try {
+      var all = loadSaved();
+      all[sid] = { code: code, at: new Date().toISOString().slice(0, 10) };
+      localStorage.setItem(STORE, JSON.stringify(all));
+    } catch (e) { /* 隐私模式存不了，不影响显示 */ }
+  }
+
+  function copy(text, okEl) {
+    function done() { okEl.hidden = false; setTimeout(function () { okEl.hidden = true; }, 2500); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* 让用户手动选 */ }
+      document.body.removeChild(t);
+    }
+  }
+
+  var sid = new URLSearchParams(location.search).get('session_id') || '';
+  var validSid = /^cs_(test|live)_[A-Za-z0-9]{10,250}$/.test(sid);
+
+  if (!validSid) {
+    // 普通访问：这台电脑上买过的话，顺便显示出来
+    var saved = loadSaved(), keys = Object.keys(saved);
+    if (keys.length) {
+      var last = saved[keys[keys.length - 1]];
+      $('mineCode').textContent = last.code;
+      $('mineCopy').onclick = function () { copy(last.code, $('mineCopied')); };
+      $('mine').hidden = false;
+    }
+    return;
+  }
+
+  // ---------- 付款完成，取激活码 ----------
+  $('done').hidden = false;
+  $('buy').hidden = true;
+  $('sidText').textContent = sid;
+  $('mailBtn').href = mailto('领取双语镜激活码',
+    '你好，我已经在官网付款，但网页上没有拿到激活码。\n\n订单号：' + sid
+    + '\n付款时填的邮箱：（选填）\n');
+
+  var MESSAGES = {
+    manual: '激活码由我们人工发送。点下面的按钮发一封邮件给我们（订单号已经自动填好），一般 24 小时内回复激活码。',
+    unpaid: 'Stripe 还没确认这笔付款。如果刚付完，请稍等一分钟再点「重试」；一直不行请发邮件给我们。',
+    not_found: '没有找到这笔订单。请发邮件给我们，附上订单号，我们人工核对后发激活码。',
+    wrong_product: '这笔订单不是买断版的订单。如有疑问请发邮件给我们，附上订单号。',
+    refunded: '这笔订单已经退款，激活码不再提供。如有疑问请发邮件给我们。',
+    network: '暂时取不到激活码（多半是网络原因，部分地区连不上我们的发码服务）。你已经付款成功，钱不会丢：点下面的按钮发邮件，我们把激活码回复给你。'
+  };
+
+  function showErr(kind) {
+    $('doneLoading').hidden = true;
+    $('doneOk').hidden = true;
+    $('errMsg').textContent = MESSAGES[kind] || MESSAGES.network;
+    $('doneErr').hidden = false;
+  }
+
+  function showCode(code) {
+    $('doneLoading').hidden = true;
+    $('doneErr').hidden = true;
+    $('code').textContent = code;
+    $('copyBtn').onclick = function () { copy(code, $('copied')); };
+    $('doneOk').hidden = false;
+    save(sid, code);
+  }
+
+  var savedNow = loadSaved()[sid];
+  if (savedNow && savedNow.code) { showCode(savedNow.code); return; }
+
+  if (!autoCode) { showErr('manual'); $('errMsg').className = 'manual'; $('retryBtn').hidden = true; return; }
+
+  var tries = 0;
+  function fetchCode() {
+    tries++;
+    $('doneErr').hidden = true;
+    $('doneLoading').hidden = false;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+    fetch(CONFIG.codeApi.replace(/\/+$/, '') + '/code?session_id=' + encodeURIComponent(sid),
+      { signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; });
+      })
+      .then(function (res) {
+        clearTimeout(timer);
+        if (res.status === 200 && res.j && /^ITL-/.test(res.j.code || '')) { showCode(res.j.code); return; }
+        var kind = (res.j && res.j.error) || 'network';
+        // 支付宝/微信有时要晚几秒才确认到账，自动再等等
+        if (kind === 'unpaid' && tries < 6) {
+          $('loadingText').textContent = '正在等待 Stripe 确认付款…';
+          setTimeout(fetchCode, 3000);
+          return;
+        }
+        showErr(MESSAGES[kind] ? kind : 'network');
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        if (tries < 2) { setTimeout(fetchCode, 1500); return; }
+        showErr('network');
+      });
+  }
+  $('retryBtn').onclick = function () { tries = 0; fetchCode(); };
+  fetchCode();
+})();
+</script>
+</body>
+</html>
