@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>双语镜 BilingLens - 网页双语对照翻译插件</title>
-<meta name="description" content="逐段翻译网页和字幕，译文就在原文下面，原文一直保留。双击查词、一键收进生词本。免费版每天 2,000 字符，¥30 一次买断不限量。">
+<title>双语镜 BilingLens - 双语翻译插件，网页对照阅读</title>
+<meta name="description" content="双语翻译网页和字幕，译文就在每段原文下面，原文一直保留。双击查词、一键收进生词本。免费版每天 2,000 字符，¥30 一次买断不限量。">
 <meta name="theme-color" content="#2563eb">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="canonical" href="https://bilinglens.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="双语镜 BilingLens - 网页双语对照翻译插件">
-<meta property="og:description" content="逐段翻译网页和字幕，译文就在原文下面，原文一直保留。双击查词、一键收进生词本。免费版每天 2,000 字符，¥30 一次买断不限量。">
+<meta property="og:title" content="双语镜 BilingLens - 双语翻译插件，网页对照阅读">
+<meta property="og:description" content="双语翻译网页和字幕，译文就在每段原文下面，原文一直保留。双击查词、一键收进生词本。免费版每天 2,000 字符，¥30 一次买断不限量。">
 <meta property="og:url" content="https://bilinglens.github.io/">
 <meta property="og:image" content="https://bilinglens.github.io/cover.png">
 <style>
@@ -149,7 +149,7 @@
   <div class="logo"><img alt="" width="64" height="64" src="data:image/png;base64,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"></div>
   <h1>双语镜 BilingLens</h1>
   <p style="font-size:18px;font-weight:600">戴上双语镜，外文网页也看得懂</p>
-  <p>译文就在原文下面 · 双击查词 · 一键收进生词本</p>
+  <p>双语翻译，译文就在原文下面 · 双击查词 · 一键收进生词本</p>
   <p style="margin-top:18px">
     <a href="https://microsoftedge.microsoft.com/addons/detail/kcdgelnpnienfjmlmidknaanbpekkool"
        style="display:inline-block;background:#fff;color:#2563eb;text-decoration:none;
@@ -157,7 +157,7 @@
       从 Edge 商店安装
     </a>
   </p>
-  <p style="margin-top:10px;font-size:13px;opacity:.75">支持 Microsoft Edge。Chrome 版本准备中</p>
+  <p style="margin-top:10px;font-size:13px;opacity:.75">需要电脑版 Microsoft Edge 148 或更新的版本</p>
 </div>
 
 <div class="wrap">
@@ -184,8 +184,8 @@
   <div class="card">
     <h2>开关与设置</h2>
     <table>
-      <tr><td>开启 / 关闭翻译</td><td>三种方式任选：点页面边上的侧边开关 <span class="sw"></span>（彩色=开启 <span class="sw off"></span> 灰色=关闭）；点浏览器工具栏的插件图标拨动开关；快捷键 <kbd>Alt</kbd> + <kbd>Z</kbd><br><b>开关只对当前网站生效</b>：在某个网站关掉，其他网站照常翻译，下次再来这个网站也还是关着的</td></tr>
-      <tr><td>新网站默认翻不翻</td><td>插件弹窗里的「新网站默认自动翻译」。打开一个从没设置过的网站时用这个默认值；单独关掉某个网站不会影响它</td></tr>
+      <tr><td>开启 / 关闭翻译</td><td>三种方式任选：点页面边上的侧边开关 <span class="sw"></span>（彩色=开启 <span class="sw off"></span> 灰色=关闭）；点浏览器工具栏的插件图标拨动开关；快捷键 <kbd>Alt</kbd> + <kbd>Z</kbd><br><b>每个网站记住自己的开关</b>：这次关掉，下次再来还是关着，其他开着的网站不受影响</td></tr>
+      <tr><td>第一次去的网站</td><td>跟你最近一次拨的开关一样：刚才开着就开着，刚才关了就关着</td></tr>
       <tr><td>切换翻译方向</td><td>点工具栏插件图标 → 选「英文 → 中文」（默认）或「中文 → 英文」</td></tr>
       <tr><td>移动侧边开关</td><td>按住它拖到想要的高度或另一侧，松手自动贴到最近的一侧边缘，位置会被记住</td></tr>
       <tr><td>侧边开关挡住内容</td><td>静置几秒后它会收成一条细边；鼠标靠近立刻展开</td></tr>
@@ -222,7 +222,7 @@
     </table>
     <p style="margin-top:18px">
       <a href="buy.html" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;
-         padding:10px 26px;border-radius:8px;font-size:15px;font-weight:600">立即购买 ¥30 →</a>
+         padding:10px 26px;border-radius:8px;font-size:15px;font-weight:600">买断版详情与购买 →</a>
     </p>
     <p style="margin-top:14px; font-size:14.5px;"><b>如何购买（全程不需要注册账号）：</b></p>
     <ol class="steps" style="font-size:14.5px;">
@@ -233,7 +233,7 @@
     </ol>
     <div class="note">
       激活码仅限购买者本人使用，换电脑、重装浏览器后重新粘贴即可。请不要转发或公开分享，被公开分享的激活码会被停用。<br>
-      本机翻译由你的浏览器提供，需要 <b>Edge 148 或 Chrome 138 以上的电脑版浏览器</b>，购买前请先用免费版确认能正常翻译。<br>
+      本机翻译由你的浏览器提供，需要<b>电脑版 Microsoft Edge 148 或更新的版本</b>，购买前请先用免费版确认能正常翻译。<br>
       购买后 <b>7 天内可全额退款</b>，详见<a href="terms.html">服务条款与退款政策</a>。
     </div>
   </div>
@@ -262,7 +262,7 @@
     </details>
     <details>
       <summary>支持哪些浏览器？</summary>
-      <p>电脑版 <b>Microsoft Edge 148 及以上</b>、<b>Google Chrome 138 及以上</b>（Windows、macOS、Linux）。插件用的是这两个浏览器自带的翻译模型，第一次使用会自动下载约 200MB，只需一次。其他浏览器可能不支持。</p>
+      <p>目前只支持电脑版 <b>Microsoft Edge 148 或更新的版本</b>。插件用的是浏览器自带的翻译模型，第一次使用会自动下载约 200MB，只需一次。我们在 Windows 上测试过；苹果电脑和 Linux 请先用免费版试一下。手机和其他浏览器暂时用不了。</p>
     </details>
   </div>
 
@@ -271,7 +271,7 @@
     <a href="privacy.html">隐私政策</a> ·
     <a href="terms.html">服务条款与退款</a> ·
     联系我们：<a href="mailto:bilinglens@outlook.com">bilinglens@outlook.com</a><br>
-    v2.18.0
+    v2.18.1
   </div>
 
 </div>

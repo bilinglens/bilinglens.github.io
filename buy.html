@@ -86,6 +86,12 @@
   .btn.ghost { background: #fff; color: var(--blue); border: 1px solid #bfdbfe; font-size: 14.5px; padding: 9px 20px; }
   .btn.ghost:hover { background: #eff6ff; }
   .pay-ways { margin-top: 12px; font-size: 13.5px; color: var(--gray); }
+  .pay-opts { display: flex; flex-wrap: wrap; gap: 14px; }
+  .pay-opt { flex: 1 1 280px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .pay-opt.main { border-color: #93c5fd; background: #f5f9ff; }
+  .pay-opt .btn { display: block; text-align: center; padding: 12px 14px; }
+  .pay-opt .btn.ghost { font-size: 16px; padding: 11px 14px; }
+  .pay-opt p { margin-top: 9px; font-size: 13.5px; color: var(--gray); line-height: 1.7; }
   .mailbox { margin-top: 14px; padding: 12px 14px; border: 1px solid #bfdbfe; background: #eff6ff;
              border-radius: 10px; font-size: 14px; color: #374151; line-height: 1.8; }
   .mail-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0; }
@@ -185,7 +191,8 @@
       </ol>
       <div class="note">
         请把激活码<b>保存好</b>（复制到备忘录、或截个图）。换电脑、重装浏览器后，再粘贴一次就能用。<br>
-        收据已由 Stripe 发到你付款时填的邮箱。激活码仅限你本人使用，请不要公开分享。
+        <span class="auto-only">同一串激活码也会发到你付款时填的邮箱：找 Stripe 寄来的英文收据，里面 <b>ITL-</b> 开头那一整串就是。<br></span>
+        激活码仅限你本人使用，请不要公开分享。
       </div>
     </div>
 
@@ -218,40 +225,45 @@
       <li>双击查词 + 一键收进生词本</li>
       <li>可接入 AI 翻译引擎 <span>（Gemini、DeepSeek、OpenAI、Kimi、通义千问等，用你自己的 API Key）</span></li>
     </ul>
-    <a class="btn" id="buyBtn" href="#">立即购买 ¥30</a>
-    <p class="pay-ways" id="onlineWays">
-      支持 <span class="chip">支付宝</span><span class="chip">微信支付</span><span class="chip">银行卡 Visa / Mastercard 等</span><br>
-      付款由 Stripe 安全处理，我们看不到你的卡号或支付账户。点击购买即表示同意<a href="terms.html">服务条款与退款政策</a>。
-    </p>
-    <div class="mailbox" id="offlineNote" hidden>
-      在线付款正在开通中，现在请<b>发邮件购买</b>：点上面的按钮会打开你电脑上的邮件程序；
-      没反应的话，用你平时的邮箱（QQ 邮箱、网易、Gmail 都行）发一封邮件到：
+    <div class="mailbox" id="soonNote">
+      <b>买断版还没有开卖</b>，在线付款正在准备。现在可以先用免费版：每天 2,000 字符，不用注册账号。
+      <p style="margin:12px 0"><a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/kcdgelnpnienfjmlmidknaanbpekkool">先装免费版</a></p>
+      想在开卖时收到通知，就发一封邮件到下面的邮箱，标题写「开售通知」：
       <div class="mail-row">
         <code id="mailAddr">bilinglens@outlook.com</code>
         <button class="btn ghost" id="mailCopy" type="button">复制邮箱</button><span class="ok-text" id="mailCopied" hidden>已复制 ✓</span>
       </div>
-      标题写「购买双语镜买断版」即可，我们会回复付款方式，收到付款后把激活码发给你。
-      购买即表示同意<a href="terms.html">服务条款与退款政策</a>。
+    </div>
+    <div id="onlineWays" hidden>
+      <div class="pay-opts">
+        <div class="pay-opt main">
+          <a class="btn" id="payCN" href="#">人民币付款 ¥30</a>
+          <p><span class="chip" id="alipayChip" hidden>支付宝</span><span class="chip">微信支付</span><span class="chip">银行卡（银联、Visa、Mastercard）</span></p>
+        </div>
+        <div class="pay-opt" id="optIntl">
+          <a class="btn ghost" id="payIntl" href="#">海外付款 US$4.99</a>
+          <p>适合海外银行卡。付款页会按你所在的地区换成当地货币，例如 €4.99、£3.99、AU$7.99、HK$38。</p>
+        </div>
+      </div>
+      <p class="pay-ways">
+        <span id="bothNote">两种买到的是同一个版本，选方便的就行。</span><span id="intlSoon" hidden>现在先开人民币付款，海外付款（US$4.99）还在准备。</span>付款时<b>邮箱请填对</b>，激活码也会发到那里。<br>
+        付款由 Stripe 安全处理，我们看不到你的完整卡号和支付密码。点击购买即表示同意<a href="terms.html">服务条款与退款政策</a>。
+      </p>
     </div>
     <div class="note">
-      <b>购买前请先用免费版试一下：</b>翻译由你的浏览器本机完成，需要 <b>Edge 148 或 Chrome 138 以上的电脑版浏览器</b>。
+      <b>购买前请先用免费版试一下：</b>翻译由你的浏览器本机完成，需要<b>电脑版 Microsoft Edge 148 或更新的版本</b>，手机和其他浏览器暂时用不了。
       还没装的话先<a href="https://microsoftedge.microsoft.com/addons/detail/kcdgelnpnienfjmlmidknaanbpekkool">从 Edge 商店安装</a>，能正常翻译再买。<br>
       <b>插件要 2.18.0 或更新的版本才能激活：</b>点插件图标，小窗口最下面写着版本号。浏览器会自动更新插件，版本低的话等一两天再买。<br>
-      <b>交付方式：</b>买到的是一串激活码（数字商品），付款后在网页上直接显示或用邮件发给你，不寄送实物。<br>
+      <b>交付方式：</b>买到的是一串激活码（数字商品），付款后在网页上直接显示、也会用邮件发给你，不寄送实物。<br>
       购买后 <b>7 天内可全额退款</b>，发邮件说一声即可。
     </div>
   </div>
 
-  <div class="card">
-    <h2>购买流程</h2>
-    <ol class="steps" id="stepsOffline" hidden>
-      <li>发邮件到 bilinglens@outlook.com，说要购买买断版</li>
-      <li>我们回复付款方式，一般 24 小时内</li>
-      <li>付款后我们把激活码发给你：点插件图标，粘贴激活码 → 激活，马上解锁全部功能</li>
-    </ol>
-    <ol class="steps" id="stepsOnline">
-      <li>点「立即购买」，在 Stripe 的付款页选支付宝、微信或银行卡付款（全程不需要注册账号）</li>
-      <li id="stepCode">付款完成后会自动回到本页，激活码直接显示出来，复制即可</li>
+  <div class="card" id="flow">
+    <h2 id="flowTitle">购买流程</h2>
+    <ol class="steps">
+      <li>在本页点付款按钮，到 Stripe 的付款页填邮箱、付款（全程不需要注册账号）</li>
+      <li id="stepCode">付款完成后会自动回到本页，激活码直接显示出来，同时发到你的邮箱</li>
       <li>点插件图标，粘贴激活码 → 激活，马上解锁全部功能</li>
     </ol>
   </div>
@@ -260,7 +272,7 @@
     <h2>常见问题</h2>
     <details class="online-only">
       <summary>付款后没有跳回来 / 页面打不开 / 没看到激活码怎么办？</summary>
-      <p>别担心，钱和订单都在。发邮件到 <a class="contact-link" href="#">bilinglens@outlook.com</a>，写上付款时填的邮箱（或 Stripe 收据上的收据号），我们会把激活码回复给你，一般 24 小时内。</p>
+      <p>别担心，钱和订单都在。<span class="auto-only">先看付款时填的邮箱：激活码写在 Stripe 寄来的英文收据里，<b>ITL-</b> 开头那一整串就是（也看看垃圾邮件箱）。还是没有的话，</span>发邮件到 <a class="contact-link" href="#">bilinglens@outlook.com</a>，写上付款时填的邮箱（或 Stripe 收据上的收据号），我们会把激活码回复给你，一般 24 小时内。</p>
     </details>
     <details>
       <summary>换电脑、重装浏览器还能用吗？</summary>
@@ -272,15 +284,15 @@
     </details>
     <details>
       <summary>会自动续费吗？</summary>
-      <p>不会。¥30 是一次性付款，不是订阅，不会保存你的支付方式，也不会再次扣费。</p>
+      <p>不会。这是一次性付款，不是订阅，不会保存你的支付方式，也不会再次扣费。</p>
     </details>
     <details class="online-only">
       <summary>有收据吗？</summary>
-      <p>有。付款成功后 Stripe 会把电子收据发到你付款时填的邮箱。</p>
+      <p>有。付款成功后 Stripe 会把电子收据（英文）发到你付款时填的邮箱。</p>
     </details>
     <details class="online-only">
       <summary>付款时我的信息会给谁？</summary>
-      <p>付款信息（卡号、支付宝/微信账户）只交给支付服务商 Stripe 处理，我们看不到。我们只会知道你的邮箱、付款金额和订单号，用于发激活码、售后和记账。详见<a href="privacy.html">隐私政策</a>。</p>
+      <p>完整卡号和支付密码只交给支付服务商 Stripe 处理，我们看不到。我们会知道你的邮箱、姓名、所在国家或地区、付款方式（例如银行卡的种类和末四位）、付款金额和订单号，用于发激活码、售后和记账。详见<a href="privacy.html">隐私政策</a>。</p>
     </details>
   </div>
 
@@ -297,12 +309,18 @@
 <script>
 // ======================= 上线前只需要改这里 =======================
 var CONFIG = {
-  // ① Stripe 付款链接：Stripe 后台 → Payment Links → 复制链接（形如 https://buy.stripe.com/xxxx）
-  //    留空 = 还没开通在线付款，「立即购买」会变成发邮件购买
-  paymentLink: '',
-  // ② 发码服务地址：部署好的 Cloudflare Worker（形如 https://bilinglens-pay.xxx.workers.dev）
+  // ① 总开关：true = 显示付款按钮，开始卖；false = 显示「还没有开卖」，不收钱
+  //    插件已上架、发码服务也通了；等商业名称 BilingLens 注册好再打开
+  onSale: false,
+  // ② Stripe 的两个付款链接：人民币 ¥30（微信、银联）/ 海外 US$4.99（自动换成当地货币）
+  //    海外那个留空 = 只开人民币付款。要填「Stripe 代办税」的新链接，旧链接别再用（原因见《税务说明》）
+  payCN: 'https://buy.stripe.com/eVq8wR2Fx5aCfuZgau6Ri00',
+  payIntl: '',
+  // ③ 支付宝还在等 Stripe 批准，批准后改成 true，按钮下面就会写上支付宝
+  alipay: false,
+  // ④ 发码服务地址（部署在 Cloudflare 上，形如 https://xxx.pages.dev）
   //    留空 = 付款后不自动发码，页面会请买家发一封邮件领取（订单号自动填好），你手动回复激活码
-  codeApi: '',
+  codeApi: 'https://bilinglens-pay.pages.dev',
   contact: 'bilinglens@outlook.com'
 };
 // ================================================================
@@ -322,19 +340,27 @@ var CONFIG = {
   // 自动发码服务部署好了没有
   var autoCode = /^(https:\/\/|http:\/\/(127\.0\.0\.1|localhost)[:/])/.test(CONFIG.codeApi);
 
+  function each(sel, fn) {
+    var all = document.querySelectorAll(sel);
+    for (var k = 0; k < all.length; k++) fn(all[k]);
+  }
+  if (!autoCode) each('.auto-only', function (el) { el.hidden = true; });
+
   // 购买按钮
-  if (/^https:\/\/(buy|checkout)\.stripe\.com\//.test(CONFIG.paymentLink)) {
-    $('buyBtn').href = CONFIG.paymentLink;
+  var payLink = /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/;
+  if (CONFIG.onSale && payLink.test(CONFIG.payCN)) {
+    $('soonNote').hidden = true;
+    $('onlineWays').hidden = false;
+    $('payCN').href = CONFIG.payCN;
+    var intl = payLink.test(CONFIG.payIntl);
+    if (intl) $('payIntl').href = CONFIG.payIntl;
+    $('optIntl').hidden = $('bothNote').hidden = !intl;
+    $('intlSoon').hidden = intl;
+    $('alipayChip').hidden = !CONFIG.alipay;
     if (!autoCode) $('stepCode').textContent = '付款完成后会自动回到本页，点「发邮件领取激活码」直接发送（订单号已自动填好），我们一般 24 小时内回复激活码';
   } else {
-    $('buyBtn').href = mailto('购买双语镜买断版', '你好，我想购买「双语镜」买断版（¥30）。');
-    $('buyBtn').textContent = '发邮件购买 ¥30';
-    $('offlineNote').hidden = false;
-    $('onlineWays').hidden = true;      // 还没开通 Stripe，别写「付款由 Stripe 处理」
-    $('stepsOnline').hidden = true;
-    $('stepsOffline').hidden = false;
-    var on = document.querySelectorAll('.online-only');   // 只和 Stripe 有关的常见问题也先收起来
-    for (var j = 0; j < on.length; j++) on[j].hidden = true;
+    $('flowTitle').textContent = '开卖以后怎么买';
+    each('.online-only', function (el) { el.hidden = true; });   // 只和 Stripe 有关的常见问题也先收起来
   }
   $('mailAddr').textContent = CONFIG.contact;
   $('mailCopy').onclick = function () { copy(CONFIG.contact, $('mailCopied')); };
@@ -380,7 +406,7 @@ var CONFIG = {
 
   // ---------- 付款完成，取激活码 ----------
   $('done').hidden = false;
-  $('buy').hidden = true;
+  $('buy').hidden = $('flow').hidden = true;
   $('sidText').textContent = sid;
   $('mailBtn').href = mailto('领取双语镜激活码',
     '你好，我已经在官网付款，但网页上没有拿到激活码。\n\n订单号：' + sid
@@ -392,7 +418,7 @@ var CONFIG = {
     not_found: '没有找到这笔订单。请发邮件给我们，附上订单号，我们人工核对后发激活码。',
     wrong_product: '这笔订单不是买断版的订单。如有疑问请发邮件给我们，附上订单号。',
     refunded: '这笔订单已经退款，激活码不再提供。如有疑问请发邮件给我们。',
-    network: '暂时取不到激活码（多半是网络原因，部分地区连不上我们的发码服务）。你已经付款成功，钱不会丢：点下面的按钮发邮件，我们把激活码回复给你。'
+    network: '网页暂时取不到激活码（多半是网络原因）。你已经付款成功，激活码会自动发到付款时填的邮箱：找 Stripe 寄来的英文收据，里面 ITL- 开头那一整串就是（也看看垃圾邮件箱）。十分钟后还没收到，再点下面的按钮发邮件给我们。'
   };
 
   function showErr(kind) {
