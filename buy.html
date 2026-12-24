@@ -151,6 +151,17 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .manual { font-size: 14.5px; margin-bottom: 8px; }
   .err { color: #b91c1c; font-size: 14.5px; margin-bottom: 8px; }
+  .find { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; padding: 12px 2px 4px; }
+  .find label { flex: 1 1 190px; font-size: 13.5px; color: var(--ink); }
+  .find input {
+    display: block; width: 100%; margin-top: 4px; padding: 9px 12px;
+    font-family: inherit; font-size: 15px; line-height: 1.5; color: var(--ink);
+    border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
+  }
+  .find input:focus { outline: 2px solid #93c5fd; border-color: var(--blue); }
+  .find .btn { padding: 10px 22px; font-size: 15px; }
+  .find .btn:disabled { opacity: .6; cursor: default; }
+  .find .err { flex: 1 1 100%; margin: 0; color: #b91c1c; }
   code.sid { font-size: 12.5px; word-break: break-all; background: #f1f5f9; padding: 1px 6px; border-radius: 4px; }
   .footer { text-align: center; color: var(--gray); font-size: 13px; padding-bottom: 40px; }
   .footer a { color: var(--blue); text-decoration: none; }
@@ -191,7 +202,8 @@
       </ol>
       <div class="note">
         请把激活码<b>保存好</b>（复制到备忘录、或截个图）。换电脑、重装浏览器后，再粘贴一次就能用。<br>
-        <span class="auto-only">同一串激活码也会发到你付款时填的邮箱：找 Stripe 寄来的英文收据，里面 <b>ITL-</b> 开头那一整串就是。<br></span>
+        <span id="mailedYes" hidden>同一串激活码也会发到你付款时填的邮箱：找 Stripe 寄来的英文收据，里面 <b>ITL-</b> 开头那一整串就是。<br></span>
+        <span id="mailedNo" hidden>海外付款的收据里<b>没有激活码</b>，所以请现在就存好。万一以后找不到，到购买页的「没看到激活码 / 激活码弄丢了怎么办？」里可以自己找回。<br></span>
         激活码仅限你本人使用，请不要公开分享。
       </div>
     </div>
@@ -242,11 +254,11 @@
         </div>
         <div class="pay-opt" id="optIntl">
           <a class="btn ghost" id="payIntl" href="#">海外付款 US$4.99</a>
-          <p>适合海外银行卡。付款页会按你所在的地区换成当地货币，例如 €4.99、£3.99、AU$7.99、HK$38。</p>
+          <p>适合海外银行卡、Apple Pay、Google Pay。付款页会换成你当地的货币，例如 €4.99、£3.99、AU$7.99、HK$38，<b>已含税</b>。由 Stripe 旗下的 Link 收款，账单上显示 LINK.COM。人在中国大陆的，请用人民币付款。</p>
         </div>
       </div>
       <p class="pay-ways">
-        <span id="bothNote">两种买到的是同一个版本，选方便的就行。</span><span id="intlSoon" hidden>现在先开人民币付款，海外付款（US$4.99）还在准备。</span>付款时<b>邮箱请填对</b>，激活码也会发到那里。<br>
+        <span id="bothNote">两种买到的是同一个版本，选方便的就行。</span><span id="intlSoon" hidden>现在先开人民币付款，海外付款（US$4.99）还在准备。</span>付款时<b>邮箱请填对</b>：收据会发到那里，万一没看到激活码，凭它就能自己找回。<br>
         付款由 Stripe 安全处理，我们看不到你的完整卡号和支付密码。点击购买即表示同意<a href="terms.html">服务条款与退款政策</a>。
       </p>
     </div>
@@ -254,7 +266,7 @@
       <b>购买前请先用免费版试一下：</b>翻译由你的浏览器本机完成，需要<b>电脑版 Microsoft Edge 148 或更新的版本</b>，手机和其他浏览器暂时用不了。
       还没装的话先<a href="https://microsoftedge.microsoft.com/addons/detail/kcdgelnpnienfjmlmidknaanbpekkool">从 Edge 商店安装</a>，能正常翻译再买。<br>
       <b>插件要 2.18.0 或更新的版本才能激活：</b>点插件图标，小窗口最下面写着版本号。浏览器会自动更新插件，版本低的话等一两天再买。<br>
-      <b>交付方式：</b>买到的是一串激活码（数字商品），付款后在网页上直接显示、也会用邮件发给你，不寄送实物。<br>
+      <b>交付方式：</b>买到的是一串激活码（数字商品），付款后在网页上直接显示（人民币付款的，邮件收据里也写了一份），不寄送实物。<br>
       购买后 <b>7 天内可全额退款</b>，发邮件说一声即可。
     </div>
   </div>
@@ -263,16 +275,27 @@
     <h2 id="flowTitle">购买流程</h2>
     <ol class="steps">
       <li>在本页点付款按钮，到 Stripe 的付款页填邮箱、付款（全程不需要注册账号）</li>
-      <li id="stepCode">付款完成后会自动回到本页，激活码直接显示出来，同时发到你的邮箱</li>
+      <li id="stepCode">付款完成后会自动回到本页，激活码直接显示出来，复制保存好</li>
       <li>点插件图标，粘贴激活码 → 激活，马上解锁全部功能</li>
     </ol>
   </div>
 
   <div class="card">
     <h2>常见问题</h2>
-    <details class="online-only">
-      <summary>付款后没有跳回来 / 页面打不开 / 没看到激活码怎么办？</summary>
-      <p>别担心，钱和订单都在。<span class="auto-only">先看付款时填的邮箱：激活码写在 Stripe 寄来的英文收据里，<b>ITL-</b> 开头那一整串就是（也看看垃圾邮件箱）。还是没有的话，</span>发邮件到 <a class="contact-link" href="#">bilinglens@outlook.com</a>，写上付款时填的邮箱（或 Stripe 收据上的收据号），我们会把激活码回复给你，一般 24 小时内。</p>
+    <details class="online-only" id="find">
+      <summary>没看到激活码 / 激活码弄丢了怎么办？</summary>
+      <p>别担心，钱和订单都在。<span class="auto-only">先打开付款后收到的收据邮件（寄件人是 Stripe 或 Link，也看看垃圾邮件箱）：</span></p>
+      <div class="auto-only">
+        <p><b>人民币付款的</b>：激活码就写在收据里，<b>ITL-</b> 开头那一整串。<br>
+        <b>海外付款的</b>：把收据上的「收据编号」（Receipt number）填在下面，马上就能找回。</p>
+        <form class="find" id="findForm">
+          <label>收到收据的邮箱<input id="findMail" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>收据编号<input id="findNum" type="text" inputmode="numeric" autocomplete="off" maxlength="60" placeholder="1234-5678" required></label>
+          <button class="btn" id="findBtn" type="submit">找回激活码</button>
+          <p class="err" id="findErr" role="alert" hidden></p>
+        </form>
+      </div>
+      <p><span class="auto-only">还是不行的话，</span>发邮件到 <a class="contact-link" href="#">bilinglens@outlook.com</a>，写上付款时填的邮箱（或收据编号），我们会把激活码回复给你，一般 24 小时内。</p>
     </details>
     <details>
       <summary>换电脑、重装浏览器还能用吗？</summary>
@@ -288,11 +311,11 @@
     </details>
     <details class="online-only">
       <summary>有收据吗？</summary>
-      <p>有。付款成功后 Stripe 会把电子收据（英文）发到你付款时填的邮箱。</p>
+      <p>有。付款成功后，电子收据会发到你付款时填的邮箱：人民币付款的由 Stripe 寄出（英文），海外付款的由 Link 寄出，带 PDF 发票。</p>
     </details>
     <details class="online-only">
       <summary>付款时我的信息会给谁？</summary>
-      <p>完整卡号和支付密码只交给支付服务商 Stripe 处理，我们看不到。我们会知道你的邮箱、姓名、所在国家或地区、付款方式（例如银行卡的种类和末四位）、付款金额和订单号，用于发激活码、售后和记账。详见<a href="privacy.html">隐私政策</a>。</p>
+      <p>完整卡号和支付密码只交给支付服务商 Stripe（海外付款是它旗下的 Link）处理，我们看不到。我们会知道你的邮箱、姓名、所在国家或地区、付款方式（例如银行卡的种类和末四位）、付款金额和订单号，用于发激活码、售后和记账。详见<a href="privacy.html">隐私政策</a>。</p>
     </details>
   </div>
 
@@ -312,10 +335,10 @@ var CONFIG = {
   // ① 总开关：true = 显示付款按钮，开始卖；false = 显示「还没有开卖」，不收钱
   //    插件已上架、发码服务也通了；等商业名称 BilingLens 注册好再打开
   onSale: false,
-  // ② Stripe 的两个付款链接：人民币 ¥30（微信、银联）/ 海外 US$4.99（自动换成当地货币）
-  //    海外那个留空 = 只开人民币付款。要填「Stripe 代办税」的新链接，旧链接别再用（原因见《税务说明》）
+  // ② Stripe 的两个付款链接：人民币 ¥30（微信、银联）/ 海外 US$4.99（自动换成当地货币，已含税）
+  //    海外那个由 Stripe 旗下的 Link 收款、代办各国的税。留空 = 只开人民币付款
   payCN: 'https://buy.stripe.com/eVq8wR2Fx5aCfuZgau6Ri00',
-  payIntl: '',
+  payIntl: 'https://buy.stripe.com/eVq00l4NFauW82x3nI6Ri02',
   // ③ 支付宝还在等 Stripe 批准，批准后改成 true，按钮下面就会写上支付宝
   alipay: false,
   // ④ 发码服务地址（部署在 Cloudflare 上，形如 https://xxx.pages.dev）
@@ -368,10 +391,10 @@ var CONFIG = {
   function loadSaved() {
     try { return JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { return {}; }
   }
-  function save(sid, code) {
+  function save(sid, code, mailed) {
     try {
       var all = loadSaved();
-      all[sid] = { code: code, at: new Date().toISOString().slice(0, 10) };
+      all[sid] = { code: code, at: new Date().toISOString().slice(0, 10), mailed: mailed };
       localStorage.setItem(STORE, JSON.stringify(all));
     } catch (e) { /* 隐私模式存不了，不影响显示 */ }
   }
@@ -388,6 +411,34 @@ var CONFIG = {
       document.body.removeChild(t);
     }
   }
+
+  // ---------- 找回激活码：收到收据的邮箱 + 收据编号 ----------
+  var FIND = {
+    bad_input: '请再看一下：邮箱要写完整；收据编号（Receipt number）是 8 位数字，像 1234-5678，不是账单编号（Invoice number）。',
+    not_found: '没有找到这笔订单。邮箱要和付款时填的一模一样（大小写也算），收据编号请照着邮件再核对一遍。',
+    network: '暂时连不上，请过一会儿再试，或者发邮件给我们。'
+  };
+  $('findForm').onsubmit = function (e) {
+    e.preventDefault();
+    var btn = $('findBtn');
+    function done(kind) {
+      btn.disabled = false;
+      btn.textContent = '找回激活码';
+      if (kind) { $('findErr').textContent = FIND[kind] || FIND.network; $('findErr').hidden = false; }
+    }
+    $('findErr').hidden = true;
+    btn.disabled = true;
+    btn.textContent = '正在查找…';
+    fetch(CONFIG.codeApi.replace(/\/+$/, '') + '/find', {
+      method: 'POST',
+      body: new URLSearchParams({ email: $('findMail').value, receipt: $('findNum').value })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      done(j.session_id ? '' : j.error || 'network');
+      // 找到了：回到「付款成功」那一页，激活码由它显示
+      if (j.session_id) location.href = location.pathname + '?session_id=' + encodeURIComponent(j.session_id);
+    }).catch(function () { done('network'); });
+  };
+  if (location.hash === '#find') $('find').open = true;   // buy.html#find 直接打开这一条
 
   var sid = new URLSearchParams(location.search).get('session_id') || '';
   var validSid = /^cs_(test|live)_[A-Za-z0-9]{10,250}$/.test(sid);
@@ -418,7 +469,7 @@ var CONFIG = {
     not_found: '没有找到这笔订单。请发邮件给我们，附上订单号，我们人工核对后发激活码。',
     wrong_product: '这笔订单不是买断版的订单。如有疑问请发邮件给我们，附上订单号。',
     refunded: '这笔订单已经退款，激活码不再提供。如有疑问请发邮件给我们。',
-    network: '网页暂时取不到激活码（多半是网络原因）。你已经付款成功，激活码会自动发到付款时填的邮箱：找 Stripe 寄来的英文收据，里面 ITL- 开头那一整串就是（也看看垃圾邮件箱）。十分钟后还没收到，再点下面的按钮发邮件给我们。'
+    network: '网页暂时取不到激活码（多半是网络原因）。你已经付款成功，过一会儿点「重试」就行。人民币付款的，激活码还会自动发到付款时填的邮箱：找 Stripe 寄来的英文收据，里面 ITL- 开头那一整串就是（也看看垃圾邮件箱）。十分钟后还是没有，再点下面的按钮发邮件给我们。'
   };
 
   function showErr(kind) {
@@ -428,17 +479,20 @@ var CONFIG = {
     $('doneErr').hidden = false;
   }
 
-  function showCode(code) {
+  // mailed：邮件收据里会不会也有一份激活码（海外付款的没有）
+  function showCode(code, mailed) {
     $('doneLoading').hidden = true;
     $('doneErr').hidden = true;
+    $('mailedYes').hidden = !mailed;
+    $('mailedNo').hidden = !!mailed;
     $('code').textContent = code;
     $('copyBtn').onclick = function () { copy(code, $('copied')); };
     $('doneOk').hidden = false;
-    save(sid, code);
+    save(sid, code, !!mailed);
   }
 
   var savedNow = loadSaved()[sid];
-  if (savedNow && savedNow.code) { showCode(savedNow.code); return; }
+  if (savedNow && savedNow.code) { showCode(savedNow.code, savedNow.mailed); return; }
 
   if (!autoCode) { showErr('manual'); $('errMsg').className = 'manual'; $('retryBtn').hidden = true; return; }
 
@@ -456,7 +510,7 @@ var CONFIG = {
       })
       .then(function (res) {
         clearTimeout(timer);
-        if (res.status === 200 && res.j && /^ITL-/.test(res.j.code || '')) { showCode(res.j.code); return; }
+        if (res.status === 200 && res.j && /^ITL-/.test(res.j.code || '')) { showCode(res.j.code, res.j.mailed); return; }
         var kind = (res.j && res.j.error) || 'network';
         // 支付宝/微信有时要晚几秒才确认到账，自动再等等
         if (kind === 'unpaid' && tries < 6) {
